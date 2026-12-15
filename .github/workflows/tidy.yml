@@ -1,0 +1,27 @@
+name: tidy
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename uploaded files and clean up
+        run: |
+          shopt -s nullglob
+          for f in img/[0-9]*-*; do
+            n=$(basename "$f" | sed -E 's/^[0-9]+-//')
+            cp -f "$f" "img/$n"
+            git rm -q "$f"
+          done
+          if [ -f 26-index.html ]; then cp -f 26-index.html index.html; git rm -q 26-index.html; fi
+          if [ -f 27-Restaurant.css ]; then cp -f 27-Restaurant.css Restaurant.css; git rm -q 27-Restaurant.css; fi
+          git rm -q .github/workflows/tidy.yml
+          git config user.name "mostafafathy2002"
+          git config user.email "mostafafathy2002@users.noreply.github.com"
+          git add -A
+          git commit -m "Fix responsive layout, dead links and spelling; compress images"
+          git push
