@@ -142,7 +142,7 @@ header * {
 #about h2 ,
 #offers h2,
 #menu h2,
-#gallary h2{
+#gallery h2{
     font-size: 40px;
     margin-bottom: 20px;
 }
@@ -271,8 +271,7 @@ header * {
     transition: 0.3s;
 }
 /*Menu End*/
-/*Da
-ytime Start*/
+/*Daytime Start*/
 #daytime{
     background: url(./img/daytime_bg.jpeg) center center/cover fixed no-repeat;
     color: #fff;
@@ -294,28 +293,29 @@ ytime Start*/
 
 /*Daytime End*/
 /*Gallary Start*/
-#gallary{
+#gallery{
     background: url('./img/offer-background.jpg') center center/cover no-repeat;
     padding: 8rem 0 6rem;
 }
-#gallary h2{
+#gallery h2{
     color: #fff;
     text-align: center;
 }
-#gallary .img-gallary {
+#gallery .img-gallery {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
 }
-#gallary .img-gallary img{
+#gallery .img-gallery img{
     width: 280px;
     height: 200px;
+    object-fit: cover;
     border-radius: 15px;
     margin: 20px;
     opacity: 0.7;
 }
-#gallary .img-gallary img:hover{
+#gallery .img-gallery img:hover{
     opacity: 1;
 }
 
@@ -412,3 +412,211 @@ textarea{
     color: #e4b95b;
 }
 /*Footer End*/
+/*Responsive Start*/
+@media (max-width: 1100px){
+    .container{
+        padding: 0 1.5rem;
+    }
+    #navbar img{
+        width: 110px;
+        margin-left: 1.5rem;
+    }
+    #navbar ul{
+        margin-right: 1.5rem;
+    }
+    #navbar ul li a{
+        padding: 15px 12px;
+        font-size: 15px;
+    }
+    #about{
+        height: auto;
+        padding: 5rem 0;
+    }
+    #about .about-content img{
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+    }
+    #about .about-content p{
+        margin-right: 2rem;
+    }
+    #offers{
+        height: auto;
+        padding: 5rem 0;
+        background-attachment: scroll;
+    }
+    #offers .offers-items img{
+        width: 160px;
+        height: auto;
+    }
+    #menu .menu-items .menu-item{
+        margin: 20px;
+    }
+    #daytime .daytime-items{
+        height: auto;
+        padding: 4rem 0;
+        gap: 2rem;
+    }
+    #gallery{
+        padding: 5rem 0 4rem;
+    }
+    #contact .contact-content{
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px){
+    header{
+        height: auto;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    #navbar{
+        flex-direction: column;
+        padding: 1rem 0 0.5rem;
+    }
+    #navbar img{
+        width: 96px;
+        margin: 0 auto;
+    }
+    #navbar ul{
+        margin: 0.5rem 0 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+    #navbar ul li a{
+        display: inline-block;
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+    header .content{
+        height: auto;
+        flex: 1;
+        padding: 3rem 1.25rem 4rem;
+        text-align: center;
+    }
+    header .content h1{
+        font-size: 32px;
+        line-height: 1.3;
+    }
+    header .content p{
+        margin: 15px 0 30px;
+    }
+    #about{
+        padding: 4rem 0;
+    }
+    #about .title,
+    #offers .title,
+    #menu .title{
+        margin-bottom: 2.5rem;
+    }
+    #about h2,
+    #offers h2,
+    #menu h2,
+    #gallery h2{
+        font-size: 30px;
+    }
+    #about .about-content{
+        flex-direction: column;
+        align-items: center;
+    }
+    #about .about-content p{
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    #about .about-content img{
+        margin-top: 2rem;
+        max-width: 100%;
+    }
+    #offers{
+        padding: 4rem 0;
+    }
+    #offers .offers-items{
+        flex-direction: column;
+    }
+    #offers .offers-items > div{
+        margin-bottom: 3rem;
+    }
+    #offers .offers-items > div:last-child{
+        margin-bottom: 0;
+    }
+    #offers .offers-items img{
+        width: 180px;
+    }
+    #menu{
+        padding: 4rem 0;
+    }
+    #menu .menu-items{
+        flex-direction: column;
+        align-items: stretch;
+    }
+    #menu .menu-items .menu-item{
+        margin: 12px 0;
+        justify-content: flex-start;
+    }
+    #menu .menu-items .menu-item img{
+        width: 64px;
+        margin-right: 15px;
+    }
+    #daytime .daytime-items{
+        flex-wrap: wrap;
+        padding: 3rem 0;
+        gap: 2.5rem 1rem;
+    }
+    #daytime .daytime-item{
+        flex: 0 0 45%;
+    }
+    #gallery{
+        padding: 4rem 0;
+    }
+    #gallery .img-gallery{
+        flex-direction: column;
+    }
+    #gallery .img-gallery img{
+        width: 100%;
+        height: auto;
+        aspect-ratio: 280 / 200;
+        margin: 10px 0;
+    }
+    #contact{
+        padding: 4rem 0;
+    }
+    #contact .contact-content{
+        flex-direction: column;
+        align-items: stretch;
+    }
+    #contact .contact-content .contact-info{
+        width: 100%;
+    }
+    #contact .contact-content .contact-info h3{
+        font-size: 24px;
+    }
+    form{
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px){
+    #navbar ul li a{
+        padding: 8px 9px;
+        font-size: 14px;
+    }
+    header .content h1{
+        font-size: 26px;
+    }
+    #about h2,
+    #offers h2,
+    #menu h2,
+    #gallery h2{
+        font-size: 26px;
+    }
+    #daytime .daytime-item{
+        flex: 0 0 100%;
+    }
+    .btn{
+        padding: 12px 24px;
+    }
+}
+/*Responsive End*/
