@@ -1,0 +1,19 @@
+name: place-css
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Place new stylesheet
+        run: |
+          git config user.name "mostafafathy2002"
+          git config user.email "mostafafathy2002@users.noreply.github.com"
+          git mv -f 1-Restaurant.css Restaurant.css
+          git rm -f .github/workflows/place-css.yml
+          git commit -m "Place new Restaurant.css"
+          git push
