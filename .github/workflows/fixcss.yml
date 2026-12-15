@@ -1,0 +1,22 @@
+name: fixcss
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set readable About paragraph colour
+        run: |
+          set -e
+          sed -i 's/color: #85858567;/color: #4a4a4a;/' Restaurant.css
+          grep -n '#4a4a4a' Restaurant.css
+          git rm -q .github/workflows/fixcss.yml
+          git config user.name "mostafafathy2002"
+          git config user.email "mostafafathy2002@users.noreply.github.com"
+          git add Restaurant.css
+          git commit -m "Fix About paragraph text colour"
+          git push
